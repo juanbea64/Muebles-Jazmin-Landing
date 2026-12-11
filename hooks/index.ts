@@ -14,7 +14,14 @@ export function useCarousel(totalSlides: number, autoPlayDelay = 5000) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Reset to first slide when totalSlides changes (e.g., different project opened)
+  useEffect(() => {
+    setCurrentSlide(0);
+  }, [totalSlides]);
+
   const goToSlide = useCallback((index: number) => {
+    if (totalSlides <= 0) return;
+    
     if (index < 0) {
       setCurrentSlide(totalSlides - 1);
     } else if (index >= totalSlides) {
@@ -25,16 +32,16 @@ export function useCarousel(totalSlides: number, autoPlayDelay = 5000) {
   }, [totalSlides]);
 
   const nextSlide = useCallback(() => {
-    goToSlide(currentSlide + 1);
-  }, [currentSlide, goToSlide]);
+    setCurrentSlide(prev => (prev + 1) % totalSlides);
+  }, [totalSlides]);
 
   const prevSlide = useCallback(() => {
-    goToSlide(currentSlide - 1);
-  }, [currentSlide, goToSlide]);
+    setCurrentSlide(prev => (prev - 1 + totalSlides) % totalSlides);
+  }, [totalSlides]);
 
-  // Auto-play effect
+  // Auto-play effect (only if delay > 0)
   useEffect(() => {
-    if (isPaused || totalSlides <= 1) return;
+    if (isPaused || totalSlides <= 1 || autoPlayDelay <= 0) return;
 
     const interval = setInterval(nextSlide, autoPlayDelay);
     return () => clearInterval(interval);

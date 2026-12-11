@@ -42,33 +42,28 @@ export function Carousel({ slides, autoPlayDelay = 5000 }: CarouselProps) {
               style={{ objectFit: 'cover' }}
               priority={index === 0}
             />
-            <button
-              className={`${styles.carouselBtn} ${styles.prev}`}
-              onClick={prevSlide}
-              aria-label="Anterior"
-            >
-              <Image
-                src="/images/atras.svg"
-                alt="Anterior"
-                width={30}
-                height={30}
-              />
-            </button>
-            <button
-              className={`${styles.carouselBtn} ${styles.next}`}
-              onClick={nextSlide}
-              aria-label="Siguiente"
-            >
-              <Image
-                src="/images/adelante.svg"
-                alt="Siguiente"
-                width={30}
-                height={30}
-              />
-            </button>
           </div>
         ))}
       </div>
+
+      <button
+        className={`${styles.carouselBtn} ${styles.prev}`}
+        onClick={prevSlide}
+        aria-label="Anterior"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button
+        className={`${styles.carouselBtn} ${styles.next}`}
+        onClick={nextSlide}
+        aria-label="Siguiente"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
 
       <div className={styles.carouselDots}>
         {slides.map((slide, index) => (

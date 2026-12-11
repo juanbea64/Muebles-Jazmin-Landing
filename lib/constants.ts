@@ -7,7 +7,7 @@ import type { Material, Stat, ProcedureStep, NavLink, CarouselSlide } from './ty
 
 // Business contact information
 export const WHATSAPP_NUMBER = '573142018144';
-export const BUSINESS_ADDRESS = 'Dirección';
+export const BUSINESS_ADDRESS = 'Cl. 1d # 40D-79';
 export const BUSINESS_NAME = 'Muebles Jazmín';
 export const BUSINESS_YEAR = '2025';
 

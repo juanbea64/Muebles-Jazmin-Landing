@@ -8,6 +8,7 @@
 
 import { useState, useRef } from 'react';
 import Image from 'next/image';
+import { FadeIn } from '@/components/animations';
 import styles from './BeforeAfter.module.css';
 
 interface BeforeAfterProps {
@@ -47,44 +48,46 @@ export function BeforeAfter({
     <section className={styles.section}>
       <div className={styles.container}>
         {title && (
-          <div className={styles.textContent}>
+          <FadeIn direction="left" className={styles.textContent}>
             <h2 className={styles.title}>{title}</h2>
             {description && <p className={styles.description}>{description}</p>}
-          </div>
+          </FadeIn>
         )}
-        <div
-          ref={containerRef}
-          className={styles.baWrapper}
-          onMouseMove={handleMouseMove}
-          onTouchMove={handleTouchMove}
-        >
-          <div className={styles.baContainer}>
-            <Image
-              src={beforeImage}
-              alt="Antes"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              style={{ objectFit: 'cover' }}
-              className={styles.beforeImg}
-            />
-            <Image
-              src={afterImage}
-              alt="Después"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              style={{
-                objectFit: 'cover',
-                clipPath: `inset(0 ${100 - position}% 0 0)`,
-              }}
-              className={styles.afterImg}
-            />
-            <div
-              className={styles.handle}
-              style={{ left: `${position}%` }}
-              aria-label="Control deslizante"
-            />
+        <FadeIn direction="right" delay={0.2}>
+          <div
+            ref={containerRef}
+            className={styles.baWrapper}
+            onMouseMove={handleMouseMove}
+            onTouchMove={handleTouchMove}
+          >
+            <div className={styles.baContainer}>
+              <Image
+                src={beforeImage}
+                alt="Antes"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                style={{ objectFit: 'cover' }}
+                className={styles.beforeImg}
+              />
+              <Image
+                src={afterImage}
+                alt="Después"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                style={{
+                  objectFit: 'cover',
+                  clipPath: `inset(0 ${100 - position}% 0 0)`,
+                }}
+                className={styles.afterImg}
+              />
+              <div
+                className={styles.handle}
+                style={{ left: `${position}%` }}
+                aria-label="Control deslizante"
+              />
+            </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

@@ -63,3 +63,24 @@
     display: none;
   }
 }
+
+@media (max-width: 480px) {
+  .mobileNav {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .navList {
+    margin-top: 3rem;
+    gap: 1.25rem;
+  }
+
+  .navLink {
+    font-size: 1.1rem;
+  }
+
+  .closeBtn {
+    font-size: 2rem;
+  }
+}

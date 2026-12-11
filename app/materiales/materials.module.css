@@ -3,7 +3,7 @@
 .intro,
 .benefits,
 .cta {
-  padding: 3rem 2rem;
+  padding: 4rem 2rem;
 }
 
 .container {
@@ -12,123 +12,218 @@
   text-align: center;
 }
 
-/* Intro Section */
+/* Intro Section - WHITE */
+.intro {
+  background: #ffffff;
+}
+
 .introTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
   font-weight: 700;
   margin-bottom: 1rem;
-  color: var(--color-text);
+  color: #0b161e;
+  position: relative;
+  display: inline-block;
+}
+
+.introTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #c9a227 0%, #e8d48a 100%);
+  border-radius: 2px;
 }
 
 .introText {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
+  font-size: 1rem;
+  color: #666;
   max-width: 600px;
-  margin: 0 auto;
+  margin: 1.5rem auto 0;
 }
 
-/* Benefits Section */
+/* Benefits Section - DARK */
 .benefits {
-  background: linear-gradient(135deg, #0f1c25 0%, #0a1419 100%);
+  background: linear-gradient(135deg, #0b161e 0%, #1a2a35 100%);
+  padding: 5rem 2rem;
 }
 
 .benefitsTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
   font-weight: 700;
   margin-bottom: 3rem;
-  color: var(--color-text);
+  color: #fff;
+  position: relative;
+  display: inline-block;
+}
+
+.benefitsTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #c9a227 0%, #e8d48a 100%);
+  border-radius: 2px;
 }
 
 .benefitsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   text-align: left;
+  margin-top: 2rem;
 }
 
 .benefit {
   display: flex;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
   padding: 2rem;
   background: rgba(255, 255, 255, 0.05);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
-  transition: all var(--transition-base);
+  border-radius: 16px;
+  transition: all 0.3s ease;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
 }
 
 .benefit:hover {
   transform: translateY(-8px);
-  background: rgba(212, 175, 55, 0.1);
-  border-color: rgba(212, 175, 55, 0.3);
-  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.2);
+  background: rgba(201, 162, 39, 0.1);
+  border-color: rgba(201, 162, 39, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 .benefitNumber {
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--color-primary);
-  opacity: 0.5;
+  color: #c9a227;
   line-height: 1;
 }
 
 .benefitContent {
   flex: 1;
+  text-align: center;
 }
 
 .benefitTitle {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
   margin-bottom: 0.5rem;
-  color: var(--color-text);
+  color: #fff;
 }
 
 .benefitDescription {
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.6;
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
-/* CTA Section */
+/* CTA Section - DARK */
 .cta {
-  background: linear-gradient(135deg, #1a2732 0%, #0f1a22 100%);
+  background: linear-gradient(135deg, #0b161e 0%, #1a2a35 100%);
+  padding: 5rem 2rem;
 }
 
 .ctaTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
   font-weight: 700;
   margin-bottom: 1rem;
-  color: var(--color-text);
+  color: #fff;
 }
 
 .ctaText {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: 2rem;
-  max-width: 700px;
+  max-width: 500px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Responsive */
+/* Responsive - Tablet */
+@media (max-width: 968px) {
+  .intro,
+  .benefits,
+  .cta {
+    padding: 3.5rem 2rem;
+  }
+
+  .benefitsGrid {
+    gap: 1.5rem;
+  }
+
+  .benefit {
+    padding: 1.5rem;
+  }
+}
+
+/* Responsive - Mobile */
 @media (max-width: 768px) {
   .intro,
   .benefits,
   .cta {
-    padding: 2rem 1.5rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .introTitle,
+  .benefitsTitle,
+  .ctaTitle {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .introText,
+  .ctaText {
+    font-size: 0.95rem;
   }
 
   .benefitsGrid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .benefit {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.5rem;
+    padding: 1.5rem 1.25rem;
   }
 
   .benefitNumber {
     font-size: 2rem;
+  }
+
+  .benefitTitle {
+    font-size: 1rem;
+  }
+
+  .benefitDescription {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro,
+  .benefits,
+  .cta {
+    padding: 2.5rem 1rem;
+  }
+
+  .introTitle::after,
+  .benefitsTitle::after {
+    width: 50px;
+    height: 3px;
+  }
+
+  .benefit {
+    padding: 1.25rem 1rem;
+  }
+
+  .benefitNumber {
+    font-size: 1.75rem;
   }
 }

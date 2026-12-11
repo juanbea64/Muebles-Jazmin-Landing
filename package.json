@@ -8,12 +8,20 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "deploy:static": "next build"
   },
-  "keywords": ["nextjs", "react", "typescript", "furniture", "muebles"],
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "furniture",
+    "muebles"
+  ],
   "author": "Muebles Jazmín",
   "license": "MIT",
   "dependencies": {
+    "framer-motion": "^12.23.25",
     "next": "^16.0.8",
     "react": "^19.2.1",
     "react-dom": "^19.2.1"

@@ -76,7 +76,7 @@ export default function MaterialsPage() {
         </div>
       </section>
 
-      <Materials materials={MATERIALS} title="" showDescription={true} />
+      <Materials materials={MATERIALS} title="" showDescription={true} variant="light" />
 
       <section className={styles.benefits}>
         <div className={styles.container}>

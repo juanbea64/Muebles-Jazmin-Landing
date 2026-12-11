@@ -6,9 +6,8 @@
  * Client Component (requires state and interaction)
  */
 
-import { useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import Image from 'next/image';
-import { useCarousel } from '@/hooks';
 import styles from './ProjectModal.module.css';
 
 interface ProjectModalProps {
@@ -24,10 +23,34 @@ export function ProjectModal({
   title,
   images,
 }: ProjectModalProps) {
-  const { currentSlide, goToSlide, nextSlide, prevSlide } = useCarousel(
-    images.length,
-    0
-  );
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Reset slide when modal opens or images change
+  useEffect(() => {
+    if (isOpen) {
+      setCurrentSlide(0);
+    }
+  }, [isOpen, title]);
+
+  const goToSlide = useCallback((index: number) => {
+    if (images.length <= 0) return;
+    
+    if (index < 0) {
+      setCurrentSlide(images.length - 1);
+    } else if (index >= images.length) {
+      setCurrentSlide(0);
+    } else {
+      setCurrentSlide(index);
+    }
+  }, [images.length]);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide(prev => (prev + 1) % images.length);
+  }, [images.length]);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide(prev => (prev - 1 + images.length) % images.length);
+  }, [images.length]);
 
   // Close on Escape key
   useEffect(() => {
@@ -107,24 +130,18 @@ export function ProjectModal({
                 onClick={prevSlide}
                 aria-label="Anterior"
               >
-                <Image
-                  src="/images/atras.svg"
-                  alt="Anterior"
-                  width={30}
-                  height={30}
-                />
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
               </button>
               <button
                 className={`${styles.navBtn} ${styles.next}`}
                 onClick={nextSlide}
                 aria-label="Siguiente"
               >
-                <Image
-                  src="/images/adelante.svg"
-                  alt="Siguiente"
-                  width={30}
-                  height={30}
-                />
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
               </button>
             </>
           )}

@@ -9,6 +9,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { NAV_LINKS, BUSINESS_NAME } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { MobileMenu } from './MobileMenu';
@@ -37,7 +38,12 @@ export function Header({ variant = 'default' }: HeaderProps) {
   } ${isScrolled ? styles.scrolled : ''}`;
 
   return (
-    <header className={headerClass}>
+    <motion.header
+      className={headerClass}
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
+    >
       <div className={styles.headerInner}>
         <Link href="/" className={styles.logo} aria-label={BUSINESS_NAME}>
           <Image
@@ -67,8 +73,13 @@ export function Header({ variant = 'default' }: HeaderProps) {
         {/* Desktop navigation */}
         <nav className={styles.desktopNav} aria-label="Navegación principal">
           <ul className={styles.navList}>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+            {NAV_LINKS.map((link, index) => (
+              <motion.li
+                key={link.href}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 * index }}
+              >
                 {link.variant === 'ghost' ? (
                   <Button href={link.href} variant="ghost">
                     {link.label}
@@ -78,7 +89,7 @@ export function Header({ variant = 'default' }: HeaderProps) {
                     {link.label}
                   </Link>
                 )}
-              </li>
+              </motion.li>
             ))}
           </ul>
         </nav>
@@ -86,6 +97,6 @@ export function Header({ variant = 'default' }: HeaderProps) {
         {/* Mobile menu */}
         <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
       </div>
-    </header>
+    </motion.header>
   );
 }

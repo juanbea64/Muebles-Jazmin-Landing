@@ -1,14 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Enable static export
+  output: 'export',
+  
+  // Trailing slash para mejor compatibilidad con hosting estático
+  trailingSlash: true,
+  
+  // Si vas a desplegar en una subcarpeta, descomenta y modifica:
+  // basePath: '/mi-subcarpeta',
+  // assetPrefix: '/mi-subcarpeta/',
+  
   // Enable strict mode for better development experience
   reactStrictMode: true,
   
   // Image optimization configuration
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // InfinityFree no soporta optimizador de imágenes de Next.js
+    unoptimized: true,
   },
 
   // Compiler optimizations

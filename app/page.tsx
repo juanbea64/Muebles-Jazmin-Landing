@@ -10,6 +10,7 @@ import { Carousel } from '@/components/sections/Carousel';
 import { Materials } from '@/components/sections/Materials';
 import { Stats } from '@/components/sections/Stats';
 import { Procedure } from '@/components/sections/Procedure';
+import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import {
   MATERIALS,
   STATS,
@@ -56,6 +57,9 @@ export default function HomePage() {
       <Stats stats={STATS} />
 
       <Procedure steps={PROCEDURE_STEPS} />
+
+      {/* WhatsApp Floating Button - Solo en inicio */}
+      <WhatsAppButton phoneNumber="+57 314 2018144" />
     </>
   );
 }
