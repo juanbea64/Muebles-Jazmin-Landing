@@ -53,7 +53,7 @@ export const DEFAULT_METADATA: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: `${SITE_URL}/images/logo.png`,
+        url: `${SITE_URL}/images/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: SITE_NAME,
@@ -64,7 +64,7 @@ export const DEFAULT_METADATA: Metadata = {
     card: 'summary_large_image',
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/images/logo.png`],
+    images: [`${SITE_URL}/images/og-image.jpg`],
   },
 };
 
@@ -86,7 +86,7 @@ export function generatePageMetadata({
   image?: string;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const ogImage = image || `${SITE_URL}/images/logo.png`;
+  const ogImage = image || `${SITE_URL}/images/og-image.jpg`;
 
   return {
     title,
@@ -129,6 +129,8 @@ export function generateLocalBusinessSchema() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    logo: `${SITE_URL}/images/logo-jazmin.png`,
+    image: `${SITE_URL}/images/og-image.jpg`,
     telephone: '+573142018144',
     address: {
       '@type': 'PostalAddress',

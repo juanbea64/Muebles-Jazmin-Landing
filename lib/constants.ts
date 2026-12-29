@@ -7,9 +7,17 @@ import type { Material, Stat, ProcedureStep, NavLink, CarouselSlide } from './ty
 
 // Business contact information
 export const WHATSAPP_NUMBER = '573142018144';
-export const BUSINESS_ADDRESS = 'Dirección';
+export const WHATSAPP_DISPLAY = '+57 314 201 8144';
+export const BUSINESS_ADDRESS = 'Cl. 1d # 40D-79';
+export const BUSINESS_CITY = 'Bogotá, Colombia';
 export const BUSINESS_NAME = 'Muebles Jazmín';
-export const BUSINESS_YEAR = '2025';
+export const BUSINESS_YEAR = '2026';
+export const BUSINESS_HOURS = 'Lunes a sábado · 8:00 a.m. – 6:00 p.m.';
+export const BUSINESS_COVERAGE = 'Bogotá y alrededores. Envíos a toda Colombia.';
+
+/** Mensaje base para el botón de WhatsApp del sitio */
+export const WHATSAPP_DEFAULT_MESSAGE =
+  'Hola, quiero cotizar un mueble a medida. ¿Me pueden ayudar?';
 
 // Navigation links
 export const NAV_LINKS: NavLink[] = [
@@ -50,7 +58,7 @@ export const MATERIALS: Material[] = [
 // Statistics data
 export const STATS: Stat[] = [
   { number: '+20', label: 'años de experiencia' },
-  { number: '+500', label: 'proyecto entregados' },
+  { number: '+500', label: 'proyectos entregados' },
   { number: '95%', label: 'clientes satisfechos' },
   { number: '100%', label: 'de garantía en todos nuestros trabajos' },
 ];

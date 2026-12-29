@@ -8,15 +8,27 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "deploy:static": "next build"
   },
-  "keywords": ["nextjs", "react", "typescript", "furniture", "muebles"],
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "furniture",
+    "muebles"
+  ],
   "author": "Muebles Jazmín",
   "license": "MIT",
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "framer-motion": "^12.23.25",
+    "gsap": "^3.15.1",
     "next": "^16.0.8",
     "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "react-dom": "^19.2.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.10.2",

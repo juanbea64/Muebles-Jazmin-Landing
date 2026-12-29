@@ -1,0 +1,126 @@
+.section {
+  padding: clamp(64px, 9vw, 120px) 0;
+  background: var(--color-base-papel);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.left {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.title {
+  margin: 18px 0 22px;
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--color-base-terracota-oscuro);
+}
+
+.lead {
+  margin: 0 0 28px;
+  max-width: 400px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #4a423b;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  background: var(--color-base-tinta);
+  color: #f4efe9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+
+.cta:hover {
+  background: var(--color-base-terracota-oscuro);
+  color: #fff;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid var(--color-base-tinta);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 36px);
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-bottom: 1px solid rgba(20, 18, 16, 0.16);
+}
+
+.stepIndex {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--color-base-terracota-oscuro);
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stepTitle {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stepText {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #4a423b;
+}
+
+.stepTag {
+  padding: 5px 10px;
+  border: 1px solid rgba(168, 105, 59, 0.45);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-base-terracota-oscuro);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .left {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .step {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

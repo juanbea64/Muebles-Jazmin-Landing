@@ -1,0 +1,62 @@
+.resumen {
+  background: var(--color-base-card-oscuro);
+  border: 1px solid var(--color-base-line-oscuro);
+  padding: 24px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-base-line-oscuro);
+  color: var(--color-base-muted-oscuro);
+  font-size: 0.86rem;
+}
+
+.row.total {
+  border-top: 2px solid var(--color-base-terracota);
+  border-bottom: none;
+  margin-top: 10px;
+  padding-top: 16px;
+  color: var(--color-base-tinta-oscuro);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.label {
+  color: var(--color-base-muted-oscuro);
+}
+
+.value {
+  color: var(--color-base-tinta-oscuro);
+}
+
+.totalValue {
+  color: var(--color-base-terracota-claro);
+}
+
+.estado {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-base-line-oscuro);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.labelEstado {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-base-muted-oscuro);
+}
+
+.badgeEstado {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border: 1px solid var(--color-base-terracota);
+  color: var(--color-base-terracota-claro);
+}

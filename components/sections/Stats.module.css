@@ -76,7 +76,7 @@
   line-height: 1.4;
 }
 
-/* Responsive */
+/* Responsive - Tablet */
 @media (max-width: 968px) {
   .container {
     grid-template-columns: 1fr;
@@ -86,16 +86,44 @@
   .left {
     text-align: center;
   }
+
+  .title {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
 }
 
+/* Responsive - Mobile */
 @media (max-width: 768px) {
   .stats {
     padding: 3rem 1.5rem;
   }
 
   .right {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stat {
+    padding: 1.25rem 1rem;
+  }
+
+  .number {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .label {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    padding: 2.5rem 1rem;
+  }
+
+  .right {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .stat {

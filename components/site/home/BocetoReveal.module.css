@@ -1,0 +1,160 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-base-papel);
+  border: 1px solid var(--color-base-line);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  box-shadow: 0 26px 50px rgba(20, 18, 16, 0.16);
+}
+
+.frame:focus-within {
+  outline: 2px solid var(--color-base-terracota-oscuro);
+  outline-offset: 4px;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.sketch {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.tag {
+  position: absolute;
+  top: 16px;
+  z-index: 3;
+  padding: 7px 11px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tagSketch {
+  left: 16px;
+  background: var(--color-base-tinta);
+  color: #f4efe9;
+}
+
+.tagReal {
+  right: 16px;
+  background: var(--color-base-terracota-oscuro);
+  color: #fff;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 2px;
+  margin-left: -1px;
+  background: #fbf9f6;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(20, 18, 16, 0.22);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: #f4efe9;
+  background: var(--color-base-tinta);
+  border: 2px solid #fbf9f6;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+/* Input range real: invisible, pero enfocable y operable con teclado */
+.range {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: #5a5149;
+}
+
+.captionDot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--color-base-terracota-oscuro);
+}
+
+.captionHint {
+  margin-left: auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-base-terracota-oscuro);
+}
+
+@media (max-width: 600px) {
+  .tag {
+    top: 10px;
+    padding: 6px 8px;
+    font-size: 0.56rem;
+  }
+
+  .tagSketch {
+    left: 10px;
+  }
+
+  .tagReal {
+    right: 10px;
+  }
+
+  .knob {
+    width: 38px;
+    height: 38px;
+  }
+
+  .captionHint {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}

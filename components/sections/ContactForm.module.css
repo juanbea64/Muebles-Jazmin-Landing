@@ -62,7 +62,14 @@
   color: #ff4444;
 }
 
-/* Responsive */
+/* Responsive - Tablet */
+@media (max-width: 968px) {
+  .container {
+    max-width: 500px;
+  }
+}
+
+/* Responsive - Mobile */
 @media (max-width: 768px) {
   .section {
     padding: 3rem 1.5rem;
@@ -72,8 +79,32 @@
     gap: 1.25rem;
   }
 
+  .label {
+    font-size: 0.95rem;
+  }
+
   .input,
   .textarea {
     padding: 0.875rem;
+    font-size: 16px; /* Previene zoom en iOS */
+  }
+
+  .textarea {
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 2.5rem 1rem;
+  }
+
+  .input,
+  .textarea {
+    padding: 0.75rem;
+  }
+
+  .errorMessage {
+    font-size: 0.8rem;
   }
 }
