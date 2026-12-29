@@ -6,7 +6,7 @@
  * y abre el detalle en modal. Si la base está vacía o falla, muestra los trabajos de muestra.
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useProyectos } from '@/hooks/use-proyectos';
 import { SAMPLE_PROJECTS } from '@/lib/sample-projects';
 import { ProyectoFilters } from '@/components/features/portafolio/ProyectoFilters';
@@ -14,6 +14,15 @@ import { ProyectoGrid } from '@/components/features/portafolio/ProyectoGrid';
 import { ProyectoModal } from '@/components/features/portafolio/ProyectoModal';
 import type { Proyecto } from '@/lib/types';
 import styles from './PortafolioExplorer.module.css';
+
+function projectSlug(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
 export function PortafolioExplorer() {
   const { data, loading, error, refetch } = useProyectos({
@@ -24,9 +33,34 @@ export function PortafolioExplorer() {
   const [category, setCategory] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Proyecto | null>(null);
+  const [requestedProjectSlug, setRequestedProjectSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('proyecto');
+    if (slug) setRequestedProjectSlug(slug);
+  }, []);
 
   const usingFallback = !loading && (Boolean(error) || data.length === 0);
   const all = usingFallback ? SAMPLE_PROJECTS : data;
+
+  useEffect(() => {
+    if (!requestedProjectSlug || loading) return;
+
+    const project = all.find((item) => projectSlug(item.title) === requestedProjectSlug);
+    if (project) {
+      setSelected(project);
+    } else {
+      setSearch(requestedProjectSlug.replace(/-/g, ' '));
+    }
+    setRequestedProjectSlug(null);
+  }, [all, loading, requestedProjectSlug]);
+
+  const closeProject = () => {
+    setSelected(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('proyecto');
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  };
 
   const categories = useMemo(
     () => Array.from(new Set(all.map((p) => p.category))).sort((a, b) => a.localeCompare(b, 'es')),
@@ -98,7 +132,7 @@ export function PortafolioExplorer() {
         <ProyectoGrid proyectos={filtered} onOpen={setSelected} />
       )}
 
-      <ProyectoModal proyecto={selected} onClose={() => setSelected(null)} />
+      <ProyectoModal proyecto={selected} onClose={closeProject} />
     </div>
   );
 }

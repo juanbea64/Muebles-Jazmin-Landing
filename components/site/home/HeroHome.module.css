@@ -56,6 +56,11 @@
 .line > span {
   display: inline-block;
   will-change: transform;
+  transition: opacity 240ms ease;
+}
+
+.titleChanging .line > span {
+  opacity: 0;
 }
 
 .lineAccent {

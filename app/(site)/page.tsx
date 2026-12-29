@@ -6,6 +6,7 @@
 
 import { generatePageMetadata } from '@/lib/seo';
 import { HeroHome } from '@/components/site/home/HeroHome';
+import { HeroPanoramico } from '@/components/site/home/HeroPanoramico';
 import { ServicesSection } from '@/components/site/home/ServicesSection';
 import { FeaturedProjects } from '@/components/site/home/FeaturedProjects';
 import { ProcessSection } from '@/components/site/home/ProcessSection';
@@ -30,6 +31,7 @@ export default function HomePage() {
   return (
     <>
       <HeroHome />
+      <HeroPanoramico />
       <ServicesSection />
       <FeaturedProjects />
       <ProcessSection />
