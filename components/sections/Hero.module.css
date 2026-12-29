@@ -1,0 +1,146 @@
+/* Hero Section styles */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/bg.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.heroOverlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 13, 37, 0.6) 0%,
+    rgba(11, 22, 30, 0.4) 50%,
+    rgba(0, 13, 37, 0.5) 100%
+  );
+  z-index: 1;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  max-width: 900px;
+  margin: 0;
+  padding: 120px 24px 80px;
+  padding-left: calc(10% - 24px);
+  animation: fadeUp 1s ease-out;
+}
+
+.eyebrow {
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.title {
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+  max-width: 550px;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive - Tablet */
+@media (max-width: 968px) {
+  .heroInner {
+    padding: 100px 5% 60px;
+    max-width: 100%;
+  }
+
+  .title {
+    white-space: normal;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+  }
+
+  .subtitle {
+    max-width: 100%;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .heroInner {
+    padding: 100px 1.5rem 60px;
+    text-align: center;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .eyebrow {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroInner {
+    padding: 90px 1rem 50px;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+}

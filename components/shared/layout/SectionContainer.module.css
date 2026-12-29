@@ -1,0 +1,24 @@
+.section {
+  width: 100%;
+  padding: 0 var(--spacing-2);
+}
+
+.section.sm {
+  padding-top: var(--spacing-3);
+  padding-bottom: var(--spacing-3);
+}
+
+.section.md {
+  padding-top: var(--spacing-5);
+  padding-bottom: var(--spacing-5);
+}
+
+.section.lg {
+  padding-top: var(--spacing-6);
+  padding-bottom: var(--spacing-6);
+}
+
+.section > .container {
+  max-width: 1180px;
+  margin: 0 auto;
+}

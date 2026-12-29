@@ -1,0 +1,136 @@
+.section {
+  padding: clamp(64px, 9vw, 120px) 0;
+  background: var(--color-base-fondo-claro);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.title {
+  margin: 18px 0 0;
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--color-base-terracota-oscuro);
+}
+
+.headSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  justify-self: end;
+  max-width: 420px;
+}
+
+.headText {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #4a423b;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-base-tinta);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-base-tinta);
+  text-decoration: none;
+  transition: gap 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.link:hover {
+  gap: 12px;
+  color: var(--color-base-terracota-oscuro);
+  border-bottom-color: var(--color-base-terracota-oscuro);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 32px);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.imageBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 24px;
+  background: var(--color-base-papel);
+  border: 1px solid var(--color-base-line);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.imageBox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item:hover .imageBox img {
+  transform: scale(1.06);
+}
+
+.name {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-base-tinta);
+}
+
+.text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #5a5149;
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .headSide {
+    justify-self: start;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,137 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--container-pad) 32px;
+  background: #141210;
+  color: #f4efe9;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 420ms;
+  overflow-y: auto;
+}
+
+.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  border-bottom: 1px solid #2f2a25;
+}
+
+.brandLogo {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  color: #d8cfc5;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #ebc9a8;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  flex: 1;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid #2f2a25;
+  color: #f4efe9;
+  text-decoration: none;
+  transition: color 220ms ease, padding-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover {
+  color: #ebc9a8;
+  padding-left: 10px;
+}
+
+.linkIndex {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #c98a5b;
+}
+
+.linkLabel {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.linkArrow {
+  margin-left: auto;
+  font-size: 1.1rem;
+  color: #a89d92;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 28px;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #a89d92;
+}
+
+.wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  background: #c98a5b;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+
+.wa:hover {
+  background: #a8693b;
+  color: #fff;
+}
