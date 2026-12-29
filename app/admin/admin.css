@@ -307,6 +307,21 @@
   font-size: 0.86rem;
 }
 
+.admin-error > div {
+  flex: 1 1 420px;
+}
+
+.admin-error p {
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+.admin-error code {
+  padding: 1px 5px;
+  background: rgba(140, 47, 31, 0.08);
+  font-size: 0.82em;
+}
+
 .admin-empty {
   display: flex;
   flex-direction: column;

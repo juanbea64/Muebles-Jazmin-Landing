@@ -74,7 +74,18 @@ export default function AdminProyectosPage() {
         <p className="admin-hint">Cargando proyectos…</p>
       ) : error ? (
         <div className="admin-error" role="alert">
-          Error al cargar proyectos: {error}
+          {error.toLowerCase().includes('permission denied for table projects') ? (
+            <div>
+              <strong>Supabase no está dando permiso para leer los proyectos.</strong>
+              <p>
+                En Supabase, abre <strong>SQL Editor</strong>, ejecuta el contenido de{' '}
+                <code>supabase/setup.sql</code> y luego vuelve a intentar. Esto configura los
+                permisos de lectura y edición para los roles públicos y autenticados.
+              </p>
+            </div>
+          ) : (
+            <>Error al cargar proyectos: {error}</>
+          )}
           <button type="button" className="admin-btn-secondary" onClick={refetch}>
             Reintentar
           </button>
