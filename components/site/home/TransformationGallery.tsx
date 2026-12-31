@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import Link from 'next/link';
 import styles from './TransformationGallery.module.css';
 
@@ -33,27 +33,87 @@ const PROJECTS: ProjectPair[] = [
 const MIN = 4;
 const MAX = 96;
 
-function ProjectCard({ project }: { project: ProjectPair }) {
+function ProjectCard({ project, hintDelay }: { project: ProjectPair; hintDelay: number }) {
   const [position, setPosition] = useState(50);
+  const [isHinting, setIsHinting] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
+  const hintPlayedRef = useRef(false);
+  const hasInteractedRef = useRef(false);
+  const hintTimersRef = useRef<number[]>([]);
 
-  const setFromPointer = (clientX: number) => {
-    const rect = frameRef.current?.getBoundingClientRect();
-    if (!rect || !rect.width) return;
-    setPosition(Math.max(MIN, Math.min(MAX, ((clientX - rect.left) / rect.width) * 100)));
+  const stopHint = () => {
+    hasInteractedRef.current = true;
+    hintTimersRef.current.forEach((timer) => window.clearTimeout(timer));
+    hintTimersRef.current = [];
+    setIsHinting(false);
   };
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || hintPlayedRef.current || hasInteractedRef.current) return;
+        hintPlayedRef.current = true;
+        setIsHinting(true);
+
+        const steps = [
+          { value: 58, delay: hintDelay + 350 },
+          { value: 43, delay: hintDelay + 1250 },
+          { value: 55, delay: hintDelay + 2150 },
+          { value: 50, delay: hintDelay + 3050 },
+        ];
+
+        steps.forEach((step) => {
+          hintTimersRef.current.push(window.setTimeout(() => {
+            if (!hasInteractedRef.current) setPosition(step.value);
+          }, step.delay));
+        });
+        hintTimersRef.current.push(window.setTimeout(() => setIsHinting(false), hintDelay + 3900));
+        observer.disconnect();
+      },
+      { threshold: 0.42 }
+    );
+
+    observer.observe(frame);
+    return () => {
+      observer.disconnect();
+      hintTimersRef.current.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [hintDelay]);
+
+  const dragRef = useRef<{ pointerId: number; startX: number; startPosition: number; width: number; moved: boolean } | null>(null);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const rect = frameRef.current?.getBoundingClientRect();
+    if (!rect || !rect.width) return;
+    stopHint();
     event.currentTarget.setPointerCapture(event.pointerId);
-    setFromPointer(event.clientX);
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startPosition: position,
+      width: rect.width,
+      moved: false,
+    };
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) setFromPointer(event.clientX);
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const delta = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(delta) < 4) return;
+    drag.moved = true;
+    const next = drag.startPosition + (delta / drag.width) * 100;
+    setPosition(Math.max(MIN, Math.min(MAX, next)));
   };
 
   const onPointerEnd = (event: PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
@@ -63,7 +123,7 @@ function ProjectCard({ project }: { project: ProjectPair }) {
     <article className={styles.card}>
       <div
         ref={frameRef}
-        className={styles.visual}
+        className={`${styles.visual} ${isHinting ? styles.hinting : ''}`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
@@ -107,7 +167,10 @@ function ProjectCard({ project }: { project: ProjectPair }) {
           max={MAX}
           step="1"
           value={position}
-          onChange={(event) => setPosition(Number(event.currentTarget.value))}
+          onChange={(event) => {
+            stopHint();
+            setPosition(Number(event.currentTarget.value));
+          }}
           className={styles.range}
           aria-label={`Comparar el boceto y el resultado: ${project.title}`}
           aria-valuetext={`${Math.round(position)}% boceto, ${Math.round(100 - position)}% realidad`}
@@ -128,7 +191,7 @@ export function TransformationGallery() {
   const move = (direction: -1 | 1) => {
     const track = trackRef.current;
     if (!track) return;
-    const card = track.querySelector<HTMLElement>(`[data-gallery-card="true"]`);
+    const card = track.querySelector<HTMLElement>('[data-gallery-card="true"]');
     const distance = card ? card.offsetWidth + 18 : track.clientWidth;
     track.scrollBy({ left: direction * distance, behavior: 'smooth' });
   };
@@ -144,9 +207,9 @@ export function TransformationGallery() {
         ‹
       </button>
       <div className={styles.track} ref={trackRef} aria-label="Proyectos del boceto a la realidad">
-        {PROJECTS.map((project) => (
+        {PROJECTS.map((project, index) => (
           <div className={styles.slide} data-gallery-card="true" key={project.title}>
-            <ProjectCard project={project} />
+            <ProjectCard project={project} hintDelay={index * 260} />
           </div>
         ))}
       </div>
